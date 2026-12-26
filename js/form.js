@@ -71,7 +71,7 @@
       const i = est.personas.findIndex((p, i) => i && !p.nombre.trim());
       if (i > 0) return mal(`#p${i}-nombre`, `Escribe el nombre del acompañante ${i}.`);
       if (!c.ida) return mal('#ida-si', 'Dinos si usaréis el autobús de ida.');
-      if (!c.vuelta) return mal('#vuelta-si', 'Dinos si os interesaría el autobús de vuelta.');
+      if (!c.vuelta) return mal('#vuelta-si', 'Dinos si usaréis el autobús de vuelta.');
     }
     if (!$('#acepto').checked) return mal('#acepto', 'Necesitamos que aceptes el uso de los datos para poder guardarlos.');
   };

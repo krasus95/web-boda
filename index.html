@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Alberto y María</title>
-<meta name="claude:search" content="Web de boda de Alberto y María, 23 de octubre de 2027 en Granada. Los invitados consultan iglesia, celebración, autobuses y alojamiento, y confirman asistencia. Ilustrada con granadas y una vista de la Alhambra.">
+<meta name="claude:search" content="Web de boda de Alberto y María, 23 de octubre de 2027 en Granada. Los invitados consultan iglesia, celebración, autobuses y alojamiento, y confirman asistencia. Con su foto, granadas ilustradas y una vista de la Alhambra.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="¡Nos casamos! 23 de octubre de 2027 en Granada. Toda la información y la confirmación de asistencia.">
-<meta name="theme-color" content="#6d1029">
+<meta name="theme-color" content="#fbf8f4">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -22,7 +22,7 @@
     <a href="#autobuses">Autobuses</a>
     <a href="#asistencia">Asistencia</a>
     <a href="#alojamientos">Alojamientos</a>
-    <a href="#preboda">Preboda y planes</a>
+    <a href="#preboda">Preboda</a>
     <a href="#regalo">Regalo</a>
     <a href="#recomendaciones">Recomendaciones</a>
     <a href="#contacto">Contacto</a>
@@ -39,10 +39,11 @@
     <a class="boton" href="#confirmar">Confirmar asistencia</a>
     <p id="cuenta"></p>
   </div>
+  <img class="novios-foto" src="img/alberto-y-maria.webp" alt="Alberto y María">
   <img class="vista" src="img/panorama.svg" alt="Vista ilustrada de Granada con la Alhambra y Sierra Nevada">
 </section>
 
-<section id="bienvenida" class="oliva centro">
+<section id="bienvenida" class="salvia centro">
   <h2>¡Nos casamos!</h2>
   <p class="grande">Estamos muy felices de celebrar este día con todos vosotros. Si te ha llegado esta página, es porque queremos compartirlo contigo.</p>
   <p>Aquí encontrarás todo lo que necesitas: dónde y a qué hora es, cómo llegar, dónde dormir y cómo confirmar tu asistencia.</p>
@@ -65,26 +66,27 @@
   </div>
 </section>
 
-<section id="celebracion" class="granate">
+<section id="celebracion" class="rosa">
   <div class="dos inv">
-    <a class="cuadro" data-mapa="Viñas de Belén, Pago de Mazarrajada, 18151 Ogíjares, Granada"><img src="img/finca.svg" alt="Ilustración de una finca entre viñas. Abrir Viñas de Belén en Google Maps"></a>
+    <a class="cuadro" data-mapa="Viñas de Belén, Pago de Mazarrajada, 18151 Ogíjares, Granada"><img src="img/vinas-de-belen.webp" loading="lazy" alt="Vista nocturna de Viñas de Belén con las mesas en el jardín. Abrir en Google Maps"></a>
     <div>
       <img class="icono" src="img/cubiertos.svg" alt="">
       <h2>La celebración</h2>
       <p class="grande">Posteriormente, seguiremos la celebración en Viñas de Belén.</p>
       <p class="hora">A partir de las 15:00 h</p>
       <p>Pago de Mazarrajada, s/n, 18151 Ogíjares (Granada)</p>
-      <p class="acciones"><a class="boton claro" data-mapa="Viñas de Belén, Pago de Mazarrajada, 18151 Ogíjares, Granada">Cómo llegar</a> <a class="enlace" href="https://www.bodas.net/fincas/vinas-de-belen--e155023" target="_blank" rel="noopener">Ver fotos del sitio</a></p>
+      <p class="acciones"><a class="boton" data-mapa="Viñas de Belén, Pago de Mazarrajada, 18151 Ogíjares, Granada">Cómo llegar</a> <a class="enlace" href="https://www.bodas.net/fincas/vinas-de-belen--e155023" target="_blank" rel="noopener">Ver fotos del sitio</a></p>
     </div>
   </div>
 </section>
 
-<section id="autobuses" class="ocre">
+<section id="autobuses" class="crema">
   <div class="dos">
     <div>
       <h2>Autobuses</h2>
-      <p class="grande">Contaremos con servicio de autobuses para ir al lugar de la celebración.</p>
-      <p>Al confirmar tu asistencia, dinos si vas a utilizarlo. Así sabremos cuántas plazas necesitamos.</p>
+      <p class="grande">Contaremos con servicio de autobuses de ida y de vuelta.</p>
+      <p>La vuelta a Granada tendrá salidas a diferentes horas. <b>Horarios por confirmar:</b> los publicaremos aquí.</p>
+      <p>Al confirmar tu asistencia, dinos si vas a utilizarlos. Así sabremos cuántas plazas necesitamos.</p>
       <p class="acciones"><a class="boton" data-mapa="Paseíllos Universitarios, Calle Severo Ochoa, Granada">Ver el punto de recogida</a></p>
     </div>
     <div>
@@ -93,6 +95,7 @@
         <li><b>13:15 h</b><span>Ceremonia en San Justo y Pastor</span></li>
         <li><b>Al terminar</b><span>Recogida en la rotonda de Paseíllos, en la calle Severo Ochoa</span></li>
         <li><b>15:00 h</b><span>Empieza la celebración en Viñas de Belén</span></li>
+        <li><b>Vuelta</b><span>Autobuses a Granada a diferentes horas, por confirmar</span></li>
       </ol>
     </div>
   </div>
@@ -104,10 +107,11 @@
   <p class="grande">Nos hace muchísima ilusión poder compartir este día contigo.</p>
   <p>Es muy importante que confirmes tu asistencia, tanto si vienes como si no puedes. Se tarda dos minutos, y con un solo formulario puedes responder por todos los que vengan contigo.</p>
   <p class="limite" hidden></p>
+  <p class="nota">Los niños están invitados, aunque os recomendamos venir sin ellos para disfrutar de la boda al 100&nbsp;%.</p>
   <a class="boton enorme" href="#confirmar">Rellenar el formulario</a>
 </section>
 
-<section id="alojamientos" class="oliva">
+<section id="alojamientos" class="salvia">
   <h2>Alojamientos</h2>
   <p class="grande">Con el fin de facilitar vuestra estancia, os recomendamos los siguientes sitios.</p>
   <ul class="hoteles">
@@ -119,29 +123,15 @@
   <p class="ancho">También puede ser válido cualquier hotel de la zona Centro-Sagrario, cerca de la Catedral de Granada. <a class="enlace" data-mapa="hoteles cerca de la Catedral de Granada">Buscar hoteles por la zona</a></p>
 </section>
 
-<section id="preboda">
-  <div class="dos arriba">
-    <div>
-      <img class="icono" src="img/brindis.svg" alt="">
-      <h2>Preboda</h2>
-      <p class="grande">Estamos preparando los detalles.</p>
-      <p>En cuanto los tengamos, los encontraréis en esta misma página.</p>
-    </div>
-    <div>
-      <h2>Planes en Granada</h2>
-      <p>Si aprovecháis para pasar unos días en la ciudad, esto es lo que no os podéis perder.</p>
-      <ul class="planes">
-        <li><a data-mapa="Alhambra, Granada">La Alhambra</a><span>Comprad la entrada con mucha antelación: se agota.</span></li>
-        <li><a data-mapa="Mirador de San Nicolás, Granada">Mirador de San Nicolás</a><span>El atardecer con la Alhambra y Sierra Nevada enfrente.</span></li>
-        <li><a data-mapa="Carrera del Darro, Granada">Carrera del Darro y Albaicín</a><span>Un paseo por las calles con más encanto.</span></li>
-        <li><a data-mapa="Catedral de Granada">Catedral y Capilla Real</a><span>A pocos minutos a pie de la iglesia.</span></li>
-        <li><a data-mapa="bares de tapas Calle Navas, Granada">De tapas por el centro</a><span>Aquí la tapa viene con la bebida.</span></li>
-      </ul>
-    </div>
-  </div>
+<section id="preboda" class="centro crema">
+  <img class="copas" src="img/brindis.svg" alt="">
+  <h2>Preboda</h2>
+  <p class="grande">Habrá preboda el viernes 22 de octubre por la noche.</p>
+  <p class="pendiente">Pendiente de definir</p>
+  <p>En cuanto sepamos el lugar y la hora, lo encontraréis aquí.</p>
 </section>
 
-<section id="regalo" class="rosa centro">
+<section id="regalo" class="centro">
   <img class="fruta" src="img/granada.svg" alt="">
   <h2>Regalo</h2>
   <p class="grande">Vuestra presencia y vuestro cariño son el mejor regalo.</p>
@@ -151,7 +141,7 @@
   </div>
 </section>
 
-<section id="recomendaciones">
+<section id="recomendaciones" class="salvia">
   <h2>Recomendaciones prácticas</h2>
   <div class="zbe">
     <div>
@@ -180,7 +170,7 @@
   </div>
 </section>
 
-<section id="contacto" class="granate centro">
+<section id="contacto" class="rosa centro">
   <h2>Contacto</h2>
   <p class="grande">Si tenéis cualquier duda, no dudéis en escribirnos.</p>
   <div class="novios"><p data-tel="telefonoAlberto"><b>Alberto</b></p><p data-tel="telefonoMaria"><b>María</b></p></div>
@@ -207,6 +197,7 @@
 
     <div id="siViene" hidden>
       <fieldset><legend>¿Con quién vienes?</legend>
+        <p>Los niños están invitados, aunque os recomendamos venir sin ellos para disfrutar al 100&nbsp;%.</p>
         <div class="opciones"><label><input type="radio" name="compania" value="solo" id="comp-solo"><span>Voy solo o sola</span></label><label><input type="radio" name="compania" value="acompanado" id="comp-ac"><span>Voy con más gente</span></label></div>
       </fieldset>
       <fieldset><legend>Menú y alergias</legend>
@@ -214,10 +205,10 @@
         <button type="button" class="boton linea" id="anadir" hidden>Añadir otra persona</button>
       </fieldset>
       <fieldset><legend>Autobús</legend>
-        <p>La ida sale después de la ceremonia desde la rotonda de Paseíllos. El horario de vuelta está por confirmar.</p>
+        <p>La ida sale después de la ceremonia desde la rotonda de Paseíllos. La vuelta a Granada tendrá salidas a diferentes horas, por confirmar.</p>
         <p class="pregunta">¿Vais a usar el autobús de ida a Viñas de Belén?</p>
         <div class="opciones"><label><input type="radio" name="ida" value="si" id="ida-si"><span>Sí</span></label><label><input type="radio" name="ida" value="no" id="ida-no"><span>No</span></label></div>
-        <p class="pregunta">Si hay autobús de vuelta a Granada, ¿os interesaría?</p>
+        <p class="pregunta">¿Vais a usar el autobús de vuelta a Granada?</p>
         <div class="opciones"><label><input type="radio" name="vuelta" value="si" id="vuelta-si"><span>Sí</span></label><label><input type="radio" name="vuelta" value="no" id="vuelta-no"><span>No</span></label></div>
       </fieldset>
       <fieldset><legend>Un par de cosas más</legend>

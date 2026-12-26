@@ -8,8 +8,8 @@ window.BODA = {
   api: '',
 
   // Teléfonos con prefijo, p. ej. '+34 600 000 000'
-  telefonoAlberto: '',
-  telefonoMaria: '',
+  telefonoAlberto: '+34 646 826 594',
+  telefonoMaria: '+34 646 820 945',
 
   // Cuenta para el regalo. OJO: el repositorio y la web son públicos.
   iban: '',
