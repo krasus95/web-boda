@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Alberto y María</title>
-<meta name="claude:search" content="Web de boda de Alberto y María, 23 de octubre de 2027 en Granada. Los invitados consultan iglesia, celebración, autobuses y alojamiento, y confirman asistencia. Con su foto, granadas ilustradas y una vista de la Alhambra.">
+<meta name="claude:search" content="Web de boda de Alberto y María, 23 de octubre de 2027 en Granada. Los invitados consultan iglesia, celebración, autobuses y alojamiento, y confirman asistencia. Con su foto en portada y dibujos finos de granados y olivos.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="¡Nos casamos! 23 de octubre de 2027 en Granada. Toda la información y la confirmación de asistencia.">
-<meta name="theme-color" content="#fbf8f4">
+<meta name="theme-color" content="#fcfbf7">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -31,24 +31,20 @@
 
 <main id="web">
 <section id="inicio">
-  <img class="rama izq" src="img/rama.svg" alt=""><img class="rama der" src="img/rama.svg" alt="">
-  <div class="portada">
-    <h1>Alberto <span>&amp;</span> María</h1>
-    <p class="fecha">23 de octubre de 2027</p>
-    <p class="lugar">Granada, España</p>
-    <div id="cuenta" role="timer" aria-label="Cuenta atrás para la boda">
-      <p>Cuenta atrás para el gran día</p>
-      <ul><li><b id="c-dias"></b><span>días</span></li><li><b id="c-horas"></b><span>horas</span></li><li><b id="c-min"></b><span>minutos</span></li></ul>
-    </div>
+  <img class="fondo" src="img/alberto-y-maria.webp" width="1500" height="2000" alt="Alberto y María" fetchpriority="high">
+  <h1><span>Alberto</span> <i>&amp;</i> <span>María</span></h1>
+  <p class="fecha">23 de octubre de 2027 <span>Granada, España</span></p>
+  <div id="cuenta" role="timer" aria-label="Cuenta atrás para la boda">
+    <ul><li><b id="c-dias"></b><span>días</span></li><li><b id="c-horas"></b><span>horas</span></li><li><b id="c-min"></b><span>minutos</span></li></ul>
   </div>
-  <img class="novios-foto" src="img/alberto-y-maria.webp" alt="Alberto y María">
-  <img class="vista" src="img/panorama.svg" alt="Vista ilustrada de Granada con la Alhambra y Sierra Nevada">
 </section>
 
-<section id="bienvenida" class="salvia centro">
+<section id="bienvenida" class="centro">
+  <img class="rama gr" src="img/granado.svg" alt=""><img class="rama ol" src="img/olivo.svg" alt="">
   <h2>¡Nos casamos!</h2>
+  <p class="lema">Entre granados y olivos</p>
   <p class="grande">Estamos muy felices de celebrar este día con todos vosotros. Si te ha llegado esta página, es porque queremos compartirlo contigo.</p>
-  <p>Aquí encontrarás todo lo que necesitas: dónde y a qué hora es, cómo llegar, dónde dormir y cómo confirmar tu asistencia.</p>
+  <img class="paisaje" src="img/paisaje.svg" alt="Dibujo de la Alhambra junto a los olivares y el castillo de Jaén">
 </section>
 
 <section id="iglesia">
@@ -68,11 +64,10 @@
   </div>
 </section>
 
-<section id="celebracion" class="rosa">
+<section id="celebracion" class="tono">
   <div class="dos inv">
     <a class="cuadro" data-mapa="Viñas de Belén, Pago de Mazarrajada, 18151 Ogíjares, Granada"><img src="img/vinas-de-belen.webp" loading="lazy" alt="Vista nocturna de Viñas de Belén con las mesas en el jardín. Abrir en Google Maps"></a>
     <div>
-      <img class="icono" src="img/cubiertos.svg" alt="">
       <h2>La celebración</h2>
       <p class="grande">Posteriormente, seguiremos la celebración en Viñas de Belén.</p>
       <p class="hora">A partir de las 15:00 h</p>
@@ -82,7 +77,7 @@
   </div>
 </section>
 
-<section id="autobuses" class="crema">
+<section id="autobuses">
   <div class="dos">
     <div>
       <h2>Autobuses</h2>
@@ -92,7 +87,6 @@
       <p class="acciones"><a class="boton" href="https://maps.app.goo.gl/yURJPGFShbp8vGUt5" target="_blank" rel="noopener">Ver el punto de recogida</a></p>
     </div>
     <div>
-      <img class="bus" src="img/autobus.svg" alt="">
       <ol class="pasos">
         <li><b>13:15 h</b><span>Ceremonia en San Justo y Pastor</span></li>
         <li><b>Al terminar</b><span>Recogida en la rotonda de Paseíllos, en la calle Severo Ochoa</span></li>
@@ -103,8 +97,8 @@
   </div>
 </section>
 
-<section id="asistencia" class="centro">
-  <img class="ramita" src="img/olivo.svg" alt=""><img class="ramita der" src="img/olivo.svg" alt="">
+<section id="asistencia" class="centro tono">
+  <img class="union" src="img/union.svg" alt="">
   <h2>Asistencia</h2>
   <p class="grande">Nos hace muchísima ilusión poder compartir este día contigo.</p>
   <p>Es muy importante que confirmes tu asistencia, tanto si vienes como si no puedes. Se tarda dos minutos, y con un solo formulario puedes responder por todos los que vengan contigo.</p>
@@ -113,7 +107,7 @@
   <a class="boton enorme" href="#confirmar">Rellenar el formulario</a>
 </section>
 
-<section id="alojamientos" class="salvia">
+<section id="alojamientos">
   <h2>Alojamientos</h2>
   <p class="grande">Con el fin de facilitar vuestra estancia, os recomendamos los siguientes sitios.</p>
   <ul class="hoteles">
@@ -125,8 +119,7 @@
   <p class="ancho">También puede ser válido cualquier hotel de la zona Centro-Sagrario, cerca de la Catedral de Granada. <a class="enlace" data-mapa="hoteles cerca de la Catedral de Granada">Buscar hoteles por la zona</a></p>
 </section>
 
-<section id="preboda" class="centro crema">
-  <img class="copas" src="img/brindis.svg" alt="">
+<section id="preboda" class="centro tono">
   <h2>Preboda</h2>
   <p class="grande">Habrá preboda el viernes 22 de octubre por la noche.</p>
   <p class="pendiente">Pendiente de definir</p>
@@ -134,7 +127,7 @@
 </section>
 
 <section id="regalo" class="centro">
-  <img class="floreros" src="img/floreros.svg" alt="Tres floreros de cerámica granadina con flores">
+  <img class="bodegon" src="img/bodegon.svg" loading="lazy" alt="Jarrón de cerámica granadina con ramas de granado y olivo, junto a una aceitera">
   <h2>Regalo</h2>
   <p class="grande">Vuestra presencia y vuestro cariño son el mejor regalo. Esperamos contar con vosotros: con eso es suficiente.</p>
   <p>Pero si queréis colaborar en nuestro nuevo proyecto juntos, os dejamos el número mágico. No concede tres deseos, pero nos ayuda a cumplir el primero.</p>
@@ -142,7 +135,7 @@
   <div id="cuentaRegalo" hidden><p class="iban"></p><button class="boton" type="button" id="copiar">Copiar el número mágico</button></div>
 </section>
 
-<section id="recomendaciones" class="salvia">
+<section id="recomendaciones" class="tono">
   <h2>Recomendaciones prácticas</h2>
   <div class="zbe">
     <div>
@@ -171,12 +164,11 @@
   </div>
 </section>
 
-<section id="contacto" class="rosa centro">
+<section id="contacto" class="centro">
   <h2>Contacto</h2>
   <p class="grande">Si tenéis cualquier duda, no dudéis en escribirnos.</p>
   <div class="novios"><p data-tel="telefonoAlberto"><b>Alberto</b></p><p data-tel="telefonoMaria"><b>María</b></p></div>
 </section>
-<footer><p>Alberto &amp; María</p><img src="img/panorama.svg" alt="" loading="lazy"></footer>
 </main>
 
 <main id="confirmar" hidden>
@@ -218,7 +210,7 @@
     <button class="boton enorme" id="enviar">Enviar respuesta</button>
   </form>
   <div id="gracias" hidden tabindex="-1">
-    <img src="img/granada.svg" alt=""><h1></h1><p class="grande"></p><p class="aviso" id="prueba" hidden></p>
+    <img src="img/union.svg" alt=""><h1></h1><p class="grande"></p><p class="aviso" id="prueba" hidden></p>
     <p class="acciones"><a class="boton" href="#inicio">Volver a la web</a> <button type="button" class="boton linea" id="cambiar">Cambiar mi respuesta</button></p>
   </div>
 </main>

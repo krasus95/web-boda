@@ -35,6 +35,6 @@ En GitHub: **Settings > Pages > Deploy from a branch > `main` / root**. Con una 
 
 - Teléfonos, cuenta bancaria y fecha límite: `js/config.js`.
 - Textos: `index.html`. Fotos: carpeta `img/`.
-- Ilustraciones: se generan con `python3 tools/arte.py` (necesita Pillow).
+- Ilustraciones: se generan con `python3 tools/arte.py`.
 
 Después de la boda, borra la hoja de cálculo: contiene alergias y teléfonos de los invitados.
