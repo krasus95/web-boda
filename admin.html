@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><title>Panel de la boda</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<form id="entrar" hidden>
+  <img src="img/granada.svg" alt=""><h1>Panel de la boda</h1>
+  <label for="clave">Contraseña</label><input id="clave" type="password" autocomplete="current-password" required>
+  <p id="malo" role="alert" hidden></p><button class="boton">Entrar</button>
+</form>
+<div id="panel" hidden>
+  <header class="cab"><h1>Panel de la boda</h1><div>
+    <button class="boton claro" id="excel">Descargar Excel</button><button class="boton claro" id="refrescar">Actualizar</button><button class="boton claro" id="salir">Salir</button></div></header>
+  <p class="demo" hidden>Datos de ejemplo. El panel mostrará las respuestas reales cuando se conecte la hoja de Google.</p>
+  <p class="demo" id="fallo" role="alert" hidden></p>
+  <main>
+    <section id="cifras" aria-label="Resumen"></section>
+    <section class="resumen"><div><h2>Menús</h2><div id="menus"></div></div><div><h2>Alergias e intolerancias</h2><div id="alergias"></div></div></section>
+    <nav class="tabs"><button data-t="personas">Personas</button><button data-t="respuestas">Respuestas</button><button data-t="pendientes">Sin responder</button></nav>
+    <div id="filtros"><input id="buscar" type="search" placeholder="Buscar por nombre" aria-label="Buscar por nombre">
+      <select id="filtro" aria-label="Filtrar"><option value="">Todas</option><option value="si">Vienen</option><option value="no">No vienen</option><option value="alergia">Con alergias</option><option value="ida">Autobús de ida</option><option value="vuelta">Autobús de vuelta</option><option value="ninos">Niños y bebés</option></select><span id="num"></span></div>
+    <div id="vista"></div>
+  </main>
+</div>
+<script src="js/config.js"></script><script src="js/admin.js"></script>
+</body></html>

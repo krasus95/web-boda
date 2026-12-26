@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Alberto y Maria//Boda//ES
+BEGIN:VEVENT
+UID:boda-20271023@alberto-y-maria
+DTSTAMP:20261226T000000Z
+DTSTART:20271023T111500Z
+DTEND:20271023T220000Z
+SUMMARY:Boda de Alberto y María
+LOCATION:Parroquia de San Justo y Pastor\, Plaza de la Universidad\, Granada
+DESCRIPTION:Ceremonia a las 13:15 en San Justo y Pastor. Celebración a partir de las 15:00 en Viñas de Belén (Ogíjares).
+END:VEVENT
+END:VCALENDAR
