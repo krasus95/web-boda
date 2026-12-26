@@ -73,7 +73,6 @@
       if (!c.ida) return mal('#ida-si', 'Dinos si usaréis el autobús de ida.');
       if (!c.vuelta) return mal('#vuelta-si', 'Dinos si usaréis el autobús de vuelta.');
     }
-    if (!$('#acepto').checked) return mal('#acepto', 'Necesitamos que aceptes el uso de los datos para poder guardarlos.');
   };
   const avisa = t => { $('#error').textContent = t || ''; $('#error').hidden = !t; };
 

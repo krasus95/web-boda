@@ -124,7 +124,6 @@ input:not([type=radio],[type=checkbox]),textarea,select{width:100%;min-height:50
 .persona{margin:0 0 18px;padding:20px 20px 24px;border-radius:6px;background:#fff9}
 .persona header{display:flex;justify-content:space-between;align-items:center;gap:12px}.persona h3{margin:0}
 .persona button{min-height:44px;border:0;background:none;color:var(--granada);font:inherit;text-decoration:underline;cursor:pointer}
-.acepto{display:flex!important;gap:14px;align-items:flex-start;padding:20px 0;border-top:1px solid #33121f33;font-size:17px}.acepto input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--granada)}
 .aviso,#error{padding:14px 18px;border-radius:6px;background:var(--rosa)}#error{background:var(--granate);color:#fff}
 .mal{border-color:var(--granada)!important;box-shadow:0 0 0 2px var(--granada)}
 .trampa{position:absolute!important;left:-9999px;width:1px!important}
