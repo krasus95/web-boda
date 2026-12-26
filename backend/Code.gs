@@ -15,14 +15,14 @@ function configurar() {
   console.log('Contraseña del panel: ' + props.getProperty('CLAVE_ADMIN'));
 }
 
-function doGet() { return json_({ ok: true }); }
+function doGet() { return json_({ ok: true, version: 2 }); }
 
 function doPost(e) {
   try {
     const p = JSON.parse(e.postData.contents);
     if (p.accion === 'guardar') {
-      if (!p.web2) guardar_(limpiar_(p.datos)); // web2 es un campo trampa para robots
-      return json_({ ok: true });
+      const repetidos = p.web2 ? [] : guardar_(limpiar_(p.datos)); // web2 es un campo trampa para robots
+      return json_(repetidos.length ? { ok: false, error: 'duplicado', nombres: repetidos } : { ok: true });
     }
     if (!claveCorrecta_(p.clave)) return json_({ ok: false, error: 'clave' });
     if (p.accion === 'borrar') conBloqueo_(() => quitar_(String(p.id)));
@@ -54,14 +54,30 @@ function limpiar_(d) {
   return r;
 }
 
+/** Palabras de un nombre sin tildes, mayúsculas ni partículas: "María de la Cruz" -> ["maria", "cruz"]. */
+function palabras_(n) {
+  return [...new Set(String(n).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/)
+    .filter(w => w && !['de', 'del', 'la', 'las', 'los', 'y', 'e'].includes(w)))];
+}
+/** Es la misma persona si coinciden los nombres o uno contiene al otro ("Ana Gil" y "Ana Gil Ruiz"). */
+function mismaPersona_(a, b) {
+  const x = palabras_(a), y = palabras_(b), [corto, largo] = x.length <= y.length ? [x, y] : [y, x];
+  return corto.length > 1 && corto.every(w => largo.includes(w));
+}
+
+/** Guarda la respuesta. Si alguien ya consta en otra, no guarda nada y devuelve los nombres repetidos. */
 function guardar_(r) {
   const sn = v => (v ? 'Sí' : 'No'), fecha = new Date().toISOString();
   const filas = r.personas.map(p => [r.id, fecha, r.titular, r.telefono, r.email, sn(r.asiste), p.nombre, p.tipo, p.menu, p.alergias,
     r.asiste ? sn(r.ida) : '', r.asiste ? sn(r.vuelta) : ''].map(texto_));
-  conBloqueo_(() => {
+  return conBloqueo_(() => {
+    const otros = leer_().filter(g => g.id !== r.id).flatMap(g => g.personas.map(p => p.nombre));
+    const repetidos = r.personas.map(p => p.nombre).filter(n => otros.some(o => mismaPersona_(n, o)));
+    if (repetidos.length) return repetidos;
     const h = hoja_(HOJA), viejas = filasDe_(h, r.id);
     escribir_(h, filas); // primero se añade y luego se quita lo anterior: nunca se pierde una respuesta
     viejas.reverse().forEach(n => h.deleteRow(n));
+    return [];
   });
 }
 
@@ -115,5 +131,5 @@ function hoja_(nombre) {
   }
   return h;
 }
-function conBloqueo_(fn) { const l = LockService.getScriptLock(); l.waitLock(20000); try { fn(); SpreadsheetApp.flush(); } finally { l.releaseLock(); } }
+function conBloqueo_(fn) { const l = LockService.getScriptLock(); l.waitLock(20000); try { const x = fn(); SpreadsheetApp.flush(); return x; } finally { l.releaseLock(); } }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

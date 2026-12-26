@@ -13,6 +13,7 @@
 - La web es estática (HTML, CSS y JavaScript, sin compilar) y se publica con GitHub Pages.
 - Las respuestas se guardan en una hoja de cálculo de Google privada, a través de `backend/Code.gs`.
 - **Mientras `api` esté vacío en `js/config.js`, el formulario está en pruebas y no guarda nada.** El panel enseña datos de ejemplo.
+- Una misma persona no puede constar en dos respuestas, ni como titular ni como acompañante: se compara el nombre sin tildes ni mayúsculas. Quien ya respondió puede corregir su respuesta desde el mismo dispositivo.
 - La contraseña del panel nunca se guarda en este repositorio.
 
 ## Conectar las respuestas (una sola vez, unos 10 minutos)

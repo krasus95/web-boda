@@ -60,9 +60,13 @@
   });
   $('#anadir').onclick = () => { est.personas.push(nueva()); pinta(); memoriza(); $(`#p${est.personas.length - 1}-nombre`).focus(); };
 
+  const norma = n => (n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const incompleto = n => norma(n).length < 2;
+  const lista = ns => ns.join(', ').replace(/, ([^,]*)$/, ' y $1');
   const revisa = () => {
     const c = est.campos, mal = (s, t) => ({ el: $(s), t });
     if (!c.nombre?.trim()) return mal('#nombre', 'Escribe tu nombre y apellidos.');
+    if (incompleto(c.nombre)) return mal('#nombre', 'Escribe también tus apellidos, para no confundirte con otra persona.');
     if ((c.telefono || '').replace(/\D/g, '').length < 9) return mal('#telefono', 'Escribe un teléfono válido, por si necesitamos avisarte de algo.');
     if (c.email?.trim() && !/^\S+@\S+\.\S+$/.test(c.email.trim())) return mal('#email', 'Revisa el correo electrónico.');
     if (!c.asiste) return mal('#asiste-si', 'Dinos si podrás venir.');
@@ -70,6 +74,10 @@
       if (!c.compania) return mal('#comp-solo', 'Dinos si vienes solo o con más gente.');
       const i = est.personas.findIndex((p, i) => i && !p.nombre.trim());
       if (i > 0) return mal(`#p${i}-nombre`, `Escribe el nombre del acompañante ${i}.`);
+      const k = est.personas.findIndex((p, i) => i && incompleto(p.nombre));
+      if (k > 0) return mal(`#p${k}-nombre`, `Escribe también los apellidos del acompañante ${k}.`);
+      const nombres = est.personas.map((p, i) => norma(i ? p.nombre : c.nombre).join(' ')), d = nombres.findIndex((n, i) => nombres.indexOf(n) < i);
+      if (d > 0) return mal(`#p${d}-nombre`, `${est.personas[d].nombre.trim()} está dos veces en este formulario. Si son dos personas que se llaman igual, añade algo que las distinga.`);
       if (!c.ida) return mal('#ida-si', 'Dinos si usaréis el autobús de ida.');
       if (!c.vuelta) return mal('#vuelta-si', 'Dinos si usaréis el autobús de vuelta.');
     }
@@ -92,11 +100,19 @@
       if (BODA.api) {
         // text/plain evita la comprobación previa de CORS, que Apps Script no admite
         const r = await fetch(BODA.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion: 'guardar', web2: $('#web2').value, datos }) });
-        const j = await r.json(); if (!j.ok) throw new Error(j.error);
+        const j = await r.json();
+        if (j.error === 'duplicado') {
+          const yo = j.nombres.includes(personas[0].nombre), i = personas.findIndex(p => j.nombres.includes(p.nombre)), campo = $(i ? `#p${i}-nombre` : '#nombre');
+          avisa(`${lista(j.nombres)} ya ${j.nombres.length > 1 ? 'constan' : 'consta'} en otra respuesta, así que no hemos guardado esta para no duplicar. `
+            + (yo ? 'Si quieres cambiar algo, hazlo desde el móvil u ordenador con el que se respondió' : 'Pulsa «Quitar» en quien esté repetido y vuelve a enviarla')
+            + `. Si crees que es un error, escríbenos: Alberto, ${BODA.telefonoAlberto}; María, ${BODA.telefonoMaria}.`);
+          campo.classList.add('mal'); return;
+        }
+        if (!j.ok) throw new Error(j.error);
       } else try { localStorage.setItem('boda-am-prueba', JSON.stringify({ ...datos, fecha: new Date().toISOString() })); } catch { /* sin almacenamiento */ }
       est.enviado = true; memoriza();
       $('#gracias h1').textContent = si ? '¡Gracias, nos vemos en Granada!' : 'Gracias por avisarnos';
-      $('#gracias .grande').textContent = si ? `Hemos apuntado a ${personas.map(p => p.nombre).join(', ').replace(/, ([^,]*)$/, ' y $1')}.` : 'Te echaremos mucho de menos ese día.';
+      $('#gracias .grande').textContent = si ? `Hemos apuntado a ${lista(personas.map(p => p.nombre))}.` : 'Te echaremos mucho de menos ese día.';
       $('#prueba').hidden = !!BODA.api;
       $('#prueba').textContent = 'La web está en pruebas: esta respuesta no se ha enviado a nadie.';
       form.hidden = true; $('#gracias').hidden = false; $('#gracias').focus({ preventScroll: true }); scrollTo({ top: 0, behavior: 'instant' });
