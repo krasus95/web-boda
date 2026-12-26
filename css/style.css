@@ -38,28 +38,33 @@ p{margin:0 0 1em}
 @media(min-width:1121px){#menu{display:flex;gap:18px;font-size:16.5px}#menu a{padding:10px 0;border-bottom:2px solid transparent}#menu a:hover,#menu a.aqui{border-color:var(--ocre)}}
 @media(max-width:1120px){#abrir{display:flex}#menu{display:none;position:fixed;inset:60px 0 0;overflow:auto;padding:14px 24px 40px;background:var(--papel)}#menu.abierto{display:block}#menu a{display:block;padding:6px 0;font:38px/1.15 Birthstone,cursive}#menu a.aqui{color:var(--granada)}}
 
-/* Portada: la foto a pantalla completa, fundida con el papel */
-#inicio{position:relative;height:calc(100svh - 60px);min-height:690px;max-height:1100px;overflow:hidden;text-align:center;isolation:isolate}
+/* Portada: una sola imagen, con la información dentro de la foto y a cada lado */
+#barra{transition:background .2s}
+#barra.sobre{background:none;box-shadow:none;color:#fff;text-shadow:0 1px 10px #14241ccc}#barra.sobre .marca{color:#fff}
+#inicio{position:relative;height:100svh;min-height:620px;max-height:1180px;margin-top:-60px;overflow:hidden;text-align:center;color:#fff;text-shadow:0 1px 14px #14241ccc;isolation:isolate}
 .fondo{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:51% 0;filter:saturate(.86)}
-#inicio::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#fcfbf7f2,#fcfbf7d0 11%,#fcfbf700 27%,#fcfbf700 64%,#fcfbf7e6 82%,var(--papel) 97%)}
-#inicio h1{margin:0;padding-top:14px;font-size:min(17.5vw,118px);line-height:1;white-space:nowrap}
-#inicio h1 i{font-style:normal;font-size:.75em;color:var(--hoja)}
-.fecha{margin:0;font-size:clamp(19px,2.4vw,24px);line-height:1.35}
-.fecha span::before{content:"· "}
-#cuenta{position:absolute;inset:auto 0 26px}
+#inicio::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#1f3a48b8,#1f3a4880 17%,#1f3a4800 30%,#14241c00 68%,#14241cb3)}
+#inicio h1{margin:0;padding-top:min(66px,8svh);font-size:min(17vw,118px,8.3svh);line-height:1;white-space:nowrap;color:#fff}
+#inicio h1 i{font-style:normal;font-size:.75em}
+.fecha{margin:0;font-size:min(clamp(16px,4.9vw,24px),2.7svh);line-height:1.25}
+.fecha span::before{content:" · "}
+#cuenta{position:absolute;inset:auto 0 30px}
 #cuenta ul{display:flex;justify-content:center;margin:0;padding:0;list-style:none}
-#cuenta li{width:104px}#cuenta li+li{border-left:1px solid #6f7a5066}
-#cuenta b{display:block;font:400 56px/.9 Birthstone,cursive;color:var(--granada)}
-#cuenta li span{font-size:17px}#cuenta p{font:44px/1 Birthstone,cursive;color:var(--granada)}
-/* En horizontal, cada nombre a su lado y sobre el monte */
+#cuenta li{width:100px}#cuenta li+li{border-left:1px solid #ffffff80}
+#cuenta b{display:block;font:400 54px/.9 Birthstone,cursive}
+#cuenta li span{font-size:17px}#cuenta p{margin:0;font:42px/1 Birthstone,cursive}
 @media(min-width:760px) and (min-aspect-ratio:1/1){
-.fondo{object-position:50% 22%}
-#inicio::after{background:linear-gradient(#fcfbf700 62%,#fcfbf7d9 80%,var(--papel) 95%)}
-#inicio h1{position:absolute;inset:42% 0 auto;transform:translateY(-50%);padding:0;font-size:min(10vw,190px);color:#fff;text-shadow:0 2px 22px #1c2a1c99}
+#inicio{min-height:560px}
+.fondo{object-position:50% 20%}
+#inicio::after{background:radial-gradient(ellipse 27% 42% at 17% 56%,#14241cc7 35%,#14241c00),radial-gradient(ellipse 27% 42% at 83% 56%,#14241cc7 35%,#14241c00),linear-gradient(#1f3a4899,#1f3a4800 20%)}
+#inicio h1{position:absolute;inset:47% 0 auto;padding:0;font-size:min(10vw,190px)}
 #inicio h1 i{position:absolute;opacity:0}
-#inicio h1 span{position:absolute;top:0;transform:translate(-50%,-50%);left:18.5%}#inicio h1 span:last-child{left:82%}
-.fecha{position:absolute;inset:auto 0 118px}
-#cuenta{bottom:22px}
+#inicio h1 span{position:absolute;top:0;left:17%;transform:translate(-50%,-50%)}#inicio h1 span:last-child{left:83%}
+.fecha,#cuenta{position:absolute;inset:calc(47% + min(5.6vw,104px)) auto auto 17%;width:32vw;transform:translateX(-50%)}
+.fecha{font-size:clamp(19px,1.75vw,30px)}
+.fecha span{display:block}.fecha span::before{content:none}
+#cuenta{left:83%}
+#cuenta li{width:clamp(74px,7.4vw,130px)}#cuenta b{font-size:clamp(40px,4vw,70px)}#cuenta li span{font-size:clamp(15px,1.2vw,20px)}
 }
 
 /* Secciones */

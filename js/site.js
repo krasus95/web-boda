@@ -40,9 +40,13 @@
     };
   }
 
+  // El menú es transparente mientras está sobre la foto de portada
+  const sobre = () => $('#barra').classList.toggle('sobre', !$('#web').hidden && !$('#menu').classList.contains('abierto') && scrollY < innerHeight * .6);
+  addEventListener('scroll', sobre, { passive: true });
+
   // Menú del móvil
   const abrir = $('#abrir'), menu = $('#menu');
-  const poner = v => { menu.classList.toggle('abierto', v); abrir.setAttribute('aria-expanded', v); };
+  const poner = v => { menu.classList.toggle('abierto', v); abrir.setAttribute('aria-expanded', v); sobre(); };
   abrir.onclick = () => poner(!menu.classList.contains('abierto'));
   addEventListener('keydown', e => { if (e.key === 'Escape') poner(false); });
   document.addEventListener('click', e => { if (e.target.closest('#menu a, .marca')) poner(false); });
@@ -55,7 +59,7 @@
     if (f) scrollTo({ top: 0, behavior: 'instant' });
     else if (cambia) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
   };
-  addEventListener('hashchange', ver); ver();
+  addEventListener('hashchange', () => { ver(); sobre(); }); ver(); sobre();
 
   // Sección actual en el menú
   const io = new IntersectionObserver(es => es.forEach(e => {
