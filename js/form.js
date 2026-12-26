@@ -40,7 +40,7 @@
     $('#anadir').hidden = !varios || est.personas.length >= MAX;
   };
   const aplica = () => {
-    for (const i of ['nombre', 'telefono', 'email', 'alojamiento', 'cancion', 'mensaje']) $('#' + i).value = est.campos[i] || '';
+    for (const i of ['nombre', 'telefono', 'email']) $('#' + i).value = est.campos[i] || '';
     for (const r of form.querySelectorAll('input[type=radio]')) r.checked = est.campos[r.name] === r.value;
     $('#siViene').hidden = est.campos.asiste !== 'si';
     $('#yaEnviado').hidden = !est.enviado;
@@ -55,7 +55,7 @@
         pinta();
       }
       $('#siViene').hidden = est.campos.asiste !== 'si';
-    } else if (['nombre', 'telefono', 'email', 'alojamiento', 'cancion', 'mensaje'].includes(e.target.id)) est.campos[e.target.id] = e.target.value;
+    } else if (['nombre', 'telefono', 'email'].includes(e.target.id)) est.campos[e.target.id] = e.target.value;
     memoriza();
   });
   $('#anadir').onclick = () => { est.personas.push(nueva()); pinta(); memoriza(); $(`#p${est.personas.length - 1}-nombre`).focus(); };
@@ -87,7 +87,7 @@
       alergias: si ? [...p.alergias, t(p.otras)].filter(Boolean).join(', ') : '',
     }));
     const datos = { id: est.id, titular: t(c.nombre), telefono: t(c.telefono), email: t(c.email), asiste: si, personas,
-      ida: si && c.ida === 'si', vuelta: si && c.vuelta === 'si', alojamiento: si ? t(c.alojamiento) : '', cancion: si ? t(c.cancion) : '', mensaje: t(c.mensaje) };
+      ida: si && c.ida === 'si', vuelta: si && c.vuelta === 'si' };
     const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…';
     try {
       if (BODA.api) {

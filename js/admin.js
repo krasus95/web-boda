@@ -9,13 +9,13 @@
 
   const ejemplo = () => {
     const p = (nombre, tipo = 'Adulto', menu = 'Normal', alergias = '') => ({ nombre, tipo, menu, alergias });
-    const g = (n, asiste, personas, ida, vuelta, alojamiento = '', cancion = '', mensaje = '') => ({ id: 'ej' + n, fecha: `2027-06-${10 + n}T18:2${n}:00Z`, titular: personas[0].nombre, telefono: '+34 600 000 00' + n, email: '', asiste, personas, ida, vuelta, alojamiento, cancion, mensaje });
+    const g = (n, asiste, personas, ida, vuelta) => ({ id: 'ej' + n, fecha: `2027-06-${10 + n}T18:2${n}:00Z`, titular: personas[0].nombre, telefono: '+34 600 000 00' + n, email: '', asiste, personas, ida, vuelta });
     const r = [
-      g(1, true, [p('Lucía Ejemplo'), p('Pablo Ejemplo', 'Adulto', 'Normal', 'Marisco')], true, true, 'Eurostars Gran Vía', 'Paquito el chocolatero', '¡Qué ganas!'),
+      g(1, true, [p('Lucía Ejemplo'), p('Pablo Ejemplo', 'Adulto', 'Normal', 'Marisco')], true, true),
       g(2, true, [p('Carmen Muestra', 'Adulto', 'Vegetariano')], true, false),
-      g(3, true, [p('Javier Prueba'), p('Elena Prueba', 'Adulto', 'Normal', 'Gluten, Lactosa'), p('Leo Prueba', 'Niño o niña', 'Infantil'), p('Mar Prueba', 'Bebé', 'Infantil')], false, false, '', '', 'Necesitaremos una trona.'),
-      g(4, false, [p('Ignacio Muestra', 'Adulto', '')], false, false, '', '', 'Ese fin de semana estamos fuera. ¡Un abrazo enorme!'),
-      g(5, true, [p('Rosa Ejemplo', 'Adulto', 'Normal', 'Frutos secos, kiwi'), p('Manuel Ejemplo')], true, true, 'La Perla Granada Suites')];
+      g(3, true, [p('Javier Prueba'), p('Elena Prueba', 'Adulto', 'Normal', 'Gluten, Lactosa'), p('Leo Prueba', 'Niño o niña', 'Infantil'), p('Mar Prueba', 'Bebé', 'Infantil')], false, false),
+      g(4, false, [p('Ignacio Muestra', 'Adulto', '')], false, false),
+      g(5, true, [p('Rosa Ejemplo', 'Adulto', 'Normal', 'Frutos secos, kiwi'), p('Manuel Ejemplo')], true, true)];
     try { const mia = JSON.parse(localStorage.getItem('boda-am-prueba')); if (mia) r.push(mia); } catch { /* nada */ }
     return { respuestas: r, lista: ['Lucía Ejemplo', 'Carmen Muestra', 'Javier Prueba', 'Teresa Pendiente', 'Andrés Pendiente'] };
   };
@@ -70,8 +70,8 @@
       v.replaceChildren(...rs.map(r => el('article', { className: 'resp' },
         el('h3', {}, r.titular, chip(r.asiste ? 'si' : 'no', r.asiste ? `Vienen ${r.personas.length}`.replace('Vienen 1', r.personas.length === 1 ? 'Viene 1' : 'Vienen 1') : 'No viene')),
         r.personas.length > 1 ? el('p', { textContent: 'Con ' + r.personas.slice(1).map(p => p.nombre).join(', ') }) : '',
-        el('p', { textContent: [r.telefono, r.email, r.alojamiento && 'Se aloja en: ' + r.alojamiento, r.cancion && 'Canción: ' + r.cancion].filter(Boolean).join(' · ') }),
-        r.mensaje ? el('blockquote', { textContent: r.mensaje }) : '', el('small', { textContent: 'Recibida el ' + cuando(r.fecha) + '. ' }), borrar(r))));
+        el('p', { textContent: [r.telefono, r.email, r.asiste && `Autobús de ida: ${r.ida ? 'sí' : 'no'}`, r.asiste && `Autobús de vuelta: ${r.vuelta ? 'sí' : 'no'}`].filter(Boolean).join(' · ') }),
+        el('small', { textContent: 'Recibida el ' + cuando(r.fecha) + '. ' }), borrar(r))));
     } else {
       const pe = pendientes(), t = el('textarea', { id: 'lista', rows: 12, value: lista.join('\n') });
       v.replaceChildren(el('div', { className: 'pend' },
@@ -98,8 +98,8 @@
         return h;
       };
       const sn = v => v ? 'Sí' : 'No';
-      const h = hoja('Personas', [['Nombre', 28], ['Asiste', 10], ['Tipo', 14], ['Menú', 14], ['Alergias', 32], ['Bus ida', 10], ['Bus vuelta', 11], ['Responde', 28], ['Teléfono', 18], ['Correo', 28], ['Alojamiento', 26], ['Canción', 28], ['Mensaje', 50], ['Fecha', 20]],
-        g.map(p => [p.nombre, sn(p.r.asiste), p.tipo, p.menu, p.r.asiste ? p.alergias : '', p.r.asiste ? sn(p.r.ida) : '', p.r.asiste ? sn(p.r.vuelta) : '', p.r.titular, p.r.telefono, p.r.email, ...(p.primero ? [p.r.alojamiento, p.r.cancion, p.r.mensaje] : ['', '', '']), cuando(p.r.fecha)]));
+      const h = hoja('Personas', [['Nombre', 28], ['Asiste', 10], ['Tipo', 14], ['Menú', 14], ['Alergias', 32], ['Bus ida', 10], ['Bus vuelta', 11], ['Responde', 28], ['Teléfono', 18], ['Correo', 28], ['Fecha', 20]],
+        g.map(p => [p.nombre, sn(p.r.asiste), p.tipo, p.menu, p.r.asiste ? p.alergias : '', p.r.asiste ? sn(p.r.ida) : '', p.r.asiste ? sn(p.r.vuelta) : '', p.r.titular, p.r.telefono, p.r.email, cuando(p.r.fecha)]));
       g.forEach((p, i) => { const r = h.getRow(i + 2); r.getCell(2).fill = color(p.r.asiste ? 'DFE5C4' : 'E7DDE1'); if (p.r.asiste && p.alergias) r.getCell(5).fill = color('F6CFC8'); if (p.r.ida && p.r.asiste) r.getCell(6).fill = color('F6DFAE'); if (p.r.vuelta && p.r.asiste) r.getCell(7).fill = color('F6DFAE'); });
       hoja('Resumen', [['Concepto', 30], ['Personas', 12]], [['Vienen', si.length], ['No vienen', g.length - si.length], ['Niños y bebés', si.filter(p => p.tipo !== 'Adulto').length], ['Autobús de ida', si.filter(p => p.r.ida).length], ['Autobús de vuelta', si.filter(p => p.r.vuelta).length], ['Con alergias', si.filter(p => p.alergias).length], ...cuenta(si.map(p => p.menu)).map(([k, n]) => ['Menú ' + k.toLowerCase(), n])]);
       if (lista.length) hoja('Sin responder', [['Nombre', 34]], pendientes().map(n => [n]));

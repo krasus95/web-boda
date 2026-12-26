@@ -5,7 +5,7 @@
 const HOJA = 'Respuestas';
 const HOJA_LISTA = 'Lista de invitados';
 const COLUMNAS = ['ID', 'Fecha', 'Responde', 'Teléfono', 'Correo', 'Asiste', 'Nombre', 'Tipo', 'Menú', 'Alergias',
-  'Bus ida', 'Bus vuelta', 'Alojamiento', 'Canción', 'Mensaje'];
+  'Bus ida', 'Bus vuelta'];
 
 /** Ejecutar UNA vez desde el editor. Crea las hojas y la contraseña del panel. */
 function configurar() {
@@ -46,7 +46,7 @@ function limpiar_(d) {
   const t = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
   const r = {
     id: t(d.id, 40), titular: t(d.titular, 100), telefono: t(d.telefono, 30), email: t(d.email, 120), asiste: d.asiste === true,
-    ida: d.ida === true, vuelta: d.vuelta === true, alojamiento: t(d.alojamiento, 150), cancion: t(d.cancion, 150), mensaje: t(d.mensaje, 1000),
+    ida: d.ida === true, vuelta: d.vuelta === true,
     personas: (Array.isArray(d.personas) ? d.personas : []).slice(0, 10)
       .map(p => ({ nombre: t(p.nombre, 100), tipo: t(p.tipo, 20), menu: t(p.menu, 20), alergias: t(p.alergias, 350) })).filter(p => p.nombre),
   };
@@ -56,8 +56,8 @@ function limpiar_(d) {
 
 function guardar_(r) {
   const sn = v => (v ? 'Sí' : 'No'), fecha = new Date().toISOString();
-  const filas = r.personas.map((p, i) => [r.id, fecha, r.titular, r.telefono, r.email, sn(r.asiste), p.nombre, p.tipo, p.menu, p.alergias,
-    r.asiste ? sn(r.ida) : '', r.asiste ? sn(r.vuelta) : '', i ? '' : r.alojamiento, i ? '' : r.cancion, i ? '' : r.mensaje].map(texto_));
+  const filas = r.personas.map(p => [r.id, fecha, r.titular, r.telefono, r.email, sn(r.asiste), p.nombre, p.tipo, p.menu, p.alergias,
+    r.asiste ? sn(r.ida) : '', r.asiste ? sn(r.vuelta) : ''].map(texto_));
   conBloqueo_(() => {
     const h = hoja_(HOJA), viejas = filasDe_(h, r.id);
     escribir_(h, filas); // primero se añade y luego se quita lo anterior: nunca se pierde una respuesta
@@ -84,9 +84,9 @@ function leer_() {
   const h = hoja_(HOJA), n = h.getLastRow() - 1; if (n < 1) return [];
   const grupos = {};
   h.getRange(2, 1, n, COLUMNAS.length).getDisplayValues().forEach(f => {
-    const [id, fecha, titular, telefono, email, asiste, nombre, tipo, menu, alergias, ida, vuelta, alojamiento, cancion, mensaje] = f;
+    const [id, fecha, titular, telefono, email, asiste, nombre, tipo, menu, alergias, ida, vuelta] = f;
     if (!id) return;
-    const g = grupos[id] || (grupos[id] = { id, fecha, titular, telefono, email, asiste: asiste === 'Sí', ida: ida === 'Sí', vuelta: vuelta === 'Sí', alojamiento, cancion, mensaje, personas: [] });
+    const g = grupos[id] || (grupos[id] = { id, fecha, titular, telefono, email, asiste: asiste === 'Sí', ida: ida === 'Sí', vuelta: vuelta === 'Sí', personas: [] });
     g.personas.push({ nombre, tipo, menu, alergias });
   });
   return Object.values(grupos);
