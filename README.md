@@ -4,7 +4,7 @@
 
 | Qué | Dónde |
 | --- | --- |
-| Web para los invitados | `https://USUARIO.github.io/REPOSITORIO/` |
+| Web para los invitados | `https://krasus95.github.io/web-boda/` |
 | Formulario directo | la misma dirección con `#confirmar` al final |
 | Panel privado | la misma dirección con `admin.html` al final (pide contraseña) |
 
