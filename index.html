@@ -9,7 +9,7 @@
 <meta name="description" content="¡Nos casamos! 23 de octubre de 2027 en Granada. Toda la información y la confirmación de asistencia.">
 <meta name="theme-color" content="#faf8f4">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body>
 <header id="barra">
@@ -31,7 +31,7 @@
 
 <main id="web">
 <section id="inicio">
-  <img class="fondo" src="img/alberto-y-maria.webp?v=15" width="1500" height="2000" alt="Alberto y María" fetchpriority="high">
+  <img class="fondo" src="img/alberto-y-maria.webp?v=16" width="1500" height="2000" alt="Alberto y María" fetchpriority="high">
   <h1><span>Alberto</span> <i>&amp;</i> <span>María</span></h1>
   <p class="fecha">23 de octubre de 2027<span>Granada, España</span></p>
   <div id="cuenta" role="timer" aria-label="Cuenta atrás para la boda">
@@ -110,18 +110,27 @@
 
 <section id="alojamientos">
   <h2>Alojamientos<svg class="icono" viewBox="0 0 40 36" aria-hidden="true"><path d="M3 18.5L20 4L37 18.5M8 14.5V33H32V14.5M16.5 33V24a3.5 3.5 0 0 1 7 0V33M27.5 10.2V5H31V13.2"/></svg></h2>
-  <p class="grande">Con el fin de facilitar vuestra estancia, os recomendamos los siguientes sitios.</p>
-  <ul class="hoteles">
-    <li><a data-mapa="La Perla Granada Suites, Plaza de la Universidad 1, Granada"><h3>La Perla Granada Suites</h3><p>Plaza de la Universidad, 1</p><p>En la misma plaza que la iglesia</p><span>Ver en el mapa</span></a></li>
-    <li><a data-mapa="Eurostars Gran Vía, Gran Vía de Colón 20, Granada"><h3>Eurostars Gran Vía</h3><p>Gran Vía de Colón, 20</p><p>Junto a la Catedral</p><span>Ver en el mapa</span></a></li>
-    <li><a data-mapa="Hotel Granada Center, Avenida Fuente Nueva, Granada"><h3>Hotel Granada Center</h3><p>Avenida de Fuente Nueva, s/n</p><p>En la zona universitaria de Fuentenueva</p><span>Ver en el mapa</span></a></li>
-    <li><a data-mapa="Gran Hotel Luna de Granada, Plaza Manuel Cano 2, Granada"><h3>Gran Hotel Luna de Granada</h3><p>Plaza de Manuel Cano, 2</p><p>Esquina con la calle Arabial</p><span>Ver en el mapa</span></a></li>
-  </ul>
-  <p class="ancho">También puede ser válido cualquier alojamiento de la zona Centro-Sagrario, cerca de la Catedral de Granada. Si venís en grupo, otra buena opción es buscar un apartamento para compartir por esa misma zona: tendréis la iglesia a mano.</p>
-  <p class="ancho acciones"><a class="enlace" data-mapa="hoteles cerca de la Catedral de Granada">Buscar hoteles por la zona</a> <a class="enlace" data-mapa="apartamentos turísticos cerca de la Catedral de Granada">Buscar apartamentos por la zona</a></p>
+  <div class="dormir">
+    <div>
+      <h3>Nuestras recomendaciones</h3>
+      <ul class="hoteles">
+        <li><a data-mapa="La Perla Granada Suites, Plaza de la Universidad 1, Granada"><svg class="dibujo" viewBox="0 0 48 48" aria-hidden="true"><path d="M19 35L6 23C3 15 9 9 15 11C17 5 23 5 24 8C25 5 31 5 33 11C39 9 45 15 42 23L29 35M20 32L15 11M24 30V8M28 32L33 11"/><circle cx="24" cy="38" r="5.5"/></svg><span class="hotel"><b>La Perla Granada Suites</b>En la misma plaza que la iglesia</span><span class="mapa">Mapa</span></a></li>
+        <li><a data-mapa="Eurostars Gran Vía, Gran Vía de Colón 20, Granada"><svg class="dibujo" viewBox="0 0 48 48" aria-hidden="true"><path d="M20.0 12.0L23.7 21.9L34.3 22.4L26.0 28.9L28.8 39.1L20.0 33.3L11.2 39.1L14.0 28.9L5.7 22.4L16.3 21.9ZM38.0 5.5L39.6 9.8L44.2 10.0L40.6 12.8L41.8 17.3L38.0 14.7L34.2 17.3L35.4 12.8L31.8 10.0L36.4 9.8Z"/></svg><span class="hotel"><b>Eurostars Gran Vía</b>Junto a la Catedral</span><span class="mapa">Mapa</span></a></li>
+        <li><a data-mapa="Hotel Granada Center, Avenida Fuente Nueva, Granada"><svg class="dibujo" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13C36 12 42 21 40 30C38 39 31 43 24 43C17 43 10 39 8 30C6 21 12 12 24 13ZM19 13.500L16 4L21 8L24 3L27 8L32 4L29 13.500"/><circle class="lleno" cx="24" cy="28" r="1.5"/><circle class="lleno" cx="18" cy="25" r="1.5"/><circle class="lleno" cx="30" cy="25" r="1.5"/><circle class="lleno" cx="18" cy="32" r="1.5"/><circle class="lleno" cx="30" cy="32" r="1.5"/><circle class="lleno" cx="24" cy="21" r="1.5"/><circle class="lleno" cx="24" cy="35" r="1.5"/></svg><span class="hotel"><b>Hotel Granada Center</b>En la zona de Fuentenueva</span><span class="mapa">Mapa</span></a></li>
+        <li><a data-mapa="Gran Hotel Luna de Granada, Plaza Manuel Cano 2, Granada"><svg class="dibujo" viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6A19 19 0 1 0 42 32A16 16 0 0 1 27 6ZM37.0 9.0L38.2 12.3L41.8 12.5L39.0 14.6L39.9 18.0L37.0 16.1L34.1 18.0L35.0 14.6L32.2 12.5L35.8 12.3Z"/></svg><span class="hotel"><b>Gran Hotel Luna de Granada</b>Esquina con la calle Arabial</span><span class="mapa">Mapa</span></a></li>
+      </ul>
+    </div>
+    <div class="otra">
+      <h3>¿Prefieres otra opción?</h3>
+      <p>Cualquier alojamiento de la zona Centro-Sagrario, cerca de la Catedral, te dejará la iglesia a mano.</p>
+      <p><b>¿Venís en grupo?</b> Un apartamento compartido por esa zona es muy buena idea.</p>
+      <p class="acciones"><a class="boton" data-mapa="hoteles cerca de la Catedral de Granada">Ver hoteles</a> <a class="boton" data-mapa="apartamentos turísticos cerca de la Catedral de Granada">Ver apartamentos</a></p>
+    </div>
+  </div>
 </section>
 
 <section id="preboda" class="centro tono">
+  <svg class="brindis" viewBox="0 0 120 102" aria-hidden="true"><g transform="translate(38 64) rotate(14)"><path class="vino" d="M-14.500-19H14.500L15-13C15 3-15 3-15-13Z"/><path d="M-13-35L-15-13C-15 3 15 3 15-13L13-35ZM0-1V27M-12 29C-6 26 6 26 12 29Z"/></g><g transform="translate(82 64) rotate(-14)"><path class="vino" d="M-14.500-19H14.500L15-13C15 3-15 3-15-13Z"/><path d="M-13-35L-15-13C-15 3 15 3 15-13L13-35ZM0-1V27M-12 29C-6 26 6 26 12 29Z"/></g><path d="M60 18V6M49 20L42 11M71 20L78 11"/></svg>
   <h2>Preboda</h2>
   <p class="grande">Habrá preboda el viernes 22 de octubre por la noche.</p>
   <p class="pendiente">Pendiente de definir</p>
@@ -223,8 +232,8 @@
     <p class="acciones"><a class="boton" href="#inicio">Volver a la web</a> <button type="button" class="boton linea" id="cambiar">Cambiar mi respuesta</button></p>
   </div>
 </main>
-<script src="js/config.js?v=15"></script>
-<script src="js/site.js?v=15"></script>
-<script src="js/form.js?v=15"></script>
+<script src="js/config.js?v=16"></script>
+<script src="js/site.js?v=16"></script>
+<script src="js/form.js?v=16"></script>
 </body>
 </html>
