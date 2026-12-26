@@ -98,8 +98,8 @@
         return h;
       };
       const sn = v => v ? 'Sí' : 'No';
-      const h = hoja('Personas', [['Nombre', 28], ['Asiste', 10], ['Tipo', 14], ['Menú', 14], ['Alergias', 32], ['Bus ida', 10], ['Bus vuelta', 11], ['Responde', 28], ['Teléfono', 18], ['Correo', 28], ['Fecha', 20]],
-        g.map(p => [p.nombre, sn(p.r.asiste), p.tipo, p.menu, p.r.asiste ? p.alergias : '', p.r.asiste ? sn(p.r.ida) : '', p.r.asiste ? sn(p.r.vuelta) : '', p.r.titular, p.r.telefono, p.r.email, cuando(p.r.fecha)]));
+      const h = hoja('Personas', [['Nombre', 28], ['Asiste', 10], ['Tipo', 14], ['Menú', 14], ['Alergias', 32], ['Bus ida', 10], ['Bus vuelta', 11], ['Responde', 28], ['Teléfono', 18], ['Fecha', 20]],
+        g.map(p => [p.nombre, sn(p.r.asiste), p.tipo, p.menu, p.r.asiste ? p.alergias : '', p.r.asiste ? sn(p.r.ida) : '', p.r.asiste ? sn(p.r.vuelta) : '', p.r.titular, p.r.telefono, cuando(p.r.fecha)]));
       g.forEach((p, i) => { const r = h.getRow(i + 2); r.getCell(2).fill = color(p.r.asiste ? 'DFE5C4' : 'E7DDE1'); if (p.r.asiste && p.alergias) r.getCell(5).fill = color('F6CFC8'); if (p.r.ida && p.r.asiste) r.getCell(6).fill = color('F6DFAE'); if (p.r.vuelta && p.r.asiste) r.getCell(7).fill = color('F6DFAE'); });
       hoja('Resumen', [['Concepto', 30], ['Personas', 12]], [['Vienen', si.length], ['No vienen', g.length - si.length], ['Niños y bebés', si.filter(p => p.tipo !== 'Adulto').length], ['Autobús de ida', si.filter(p => p.r.ida).length], ['Autobús de vuelta', si.filter(p => p.r.vuelta).length], ['Con alergias', si.filter(p => p.alergias).length], ...cuenta(si.map(p => p.menu)).map(([k, n]) => ['Menú ' + k.toLowerCase(), n])]);
       if (lista.length) hoja('Sin responder', [['Nombre', 34]], pendientes().map(n => [n]));

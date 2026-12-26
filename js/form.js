@@ -40,7 +40,7 @@
     $('#anadir').hidden = !varios || est.personas.length >= MAX;
   };
   const aplica = () => {
-    for (const i of ['nombre', 'telefono', 'email']) $('#' + i).value = est.campos[i] || '';
+    for (const i of ['nombre', 'telefono']) $('#' + i).value = est.campos[i] || '';
     for (const r of form.querySelectorAll('input[type=radio]')) r.checked = est.campos[r.name] === r.value;
     $('#siViene').hidden = est.campos.asiste !== 'si';
     $('#yaEnviado').hidden = !est.enviado;
@@ -55,7 +55,7 @@
         pinta();
       }
       $('#siViene').hidden = est.campos.asiste !== 'si';
-    } else if (['nombre', 'telefono', 'email'].includes(e.target.id)) est.campos[e.target.id] = e.target.value;
+    } else if (['nombre', 'telefono'].includes(e.target.id)) est.campos[e.target.id] = e.target.value;
     memoriza();
   });
   $('#anadir').onclick = () => { est.personas.push(nueva()); pinta(); memoriza(); $(`#p${est.personas.length - 1}-nombre`).focus(); };
@@ -68,7 +68,6 @@
     if (!c.nombre?.trim()) return mal('#nombre', 'Escribe tu nombre y apellidos.');
     if (incompleto(c.nombre)) return mal('#nombre', 'Escribe también tus apellidos, para no confundirte con otra persona.');
     if ((c.telefono || '').replace(/\D/g, '').length < 9) return mal('#telefono', 'Escribe un teléfono válido, por si necesitamos avisarte de algo.');
-    if (c.email?.trim() && !/^\S+@\S+\.\S+$/.test(c.email.trim())) return mal('#email', 'Revisa el correo electrónico.');
     if (!c.asiste) return mal('#asiste-si', 'Dinos si podrás venir.');
     if (c.asiste === 'si') {
       if (!c.compania) return mal('#comp-solo', 'Dinos si vienes solo o con más gente.');
@@ -93,7 +92,7 @@
       nombre: t(i ? p.nombre : c.nombre), tipo: p.tipo, menu: si ? p.menu : '',
       alergias: si ? [...p.alergias, t(p.otras)].filter(Boolean).join(', ') : '',
     }));
-    const datos = { id: est.id, titular: t(c.nombre), telefono: t(c.telefono), email: t(c.email), asiste: si, personas,
+    const datos = { id: est.id, titular: t(c.nombre), telefono: t(c.telefono), asiste: si, personas,
       ida: si && c.ida === 'si', vuelta: si && c.vuelta === 'si' };
     const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…';
     try {
