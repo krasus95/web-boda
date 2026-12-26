@@ -5,7 +5,7 @@
 window.BODA = {
   // Dirección que da Google al publicar backend/Code.gs (termina en /exec).
   // Mientras esté vacía, la web funciona en modo de prueba y NO guarda respuestas.
-  api: '',
+  api: 'https://script.google.com/macros/s/AKfycbzRLQAy0P792hDWbe7IucZxj0jNSBbj0OzfnnnIXiiq_zETT_WhBaYW4YHGXeDDUVdLUg/exec',
 
   // Teléfonos con prefijo, p. ej. '+34 600 000 000'
   telefonoAlberto: '+34 646 826 594',
