@@ -114,6 +114,66 @@ for x in(154,506): s+=f'<circle cx="{x}" cy="250" r="34" fill="{T}"/><circle cx=
 s+=f'<path fill="{P}" d="M262 214c-9-12-26-4-20 9 4 8 20 18 20 18s16-10 20-18c6-13-11-21-20-9Z"/>'
 s+=f'<path d="M50 74C20 90 14 118 4 128M50 100C28 112 24 140 10 154" fill="none" stroke="{D}" stroke-width="4" stroke-linecap="round"/>'
 save('autobus',640,290,s)
+# Floreros de cerámica de Fajalauza
+AZ,VJ='#2f5f9e','#3f7d5c'
+def rosa(x,y,r,c,c2):
+    s=f'<g transform="translate({x} {y})">'
+    for k in range(7): s+=f'<ellipse transform="rotate({k*51.4:.1f}) translate(0 {f(-r*.5)})" rx="{f(r*.52)}" ry="{f(r*.5)}" fill="{c}" stroke="{c2}" stroke-width="1.6"/>'
+    s+=f'<circle r="{f(r*.6)}" fill="{c}"/>'
+    for q,a in((.62,0),(.46,130),(.3,250),(.15,20)): s+=f'<path transform="rotate({a})" fill="none" stroke="{c2}" stroke-width="{f(r*.07)}" stroke-linecap="round" d="M{f(-r*q)} 0A{f(r*q)} {f(r*q)} 0 1 1 {f(r*q*.5)} {f(r*q*.86)}"/>'
+    return s+'</g>'
+def marga(x,y,r,c='#ffffff',a=0): return f'<g transform="translate({x} {y}) rotate({a})">'+''.join(f'<ellipse transform="rotate({k*30}) translate(0 {f(-r*.62)})" rx="{f(r*.17)}" ry="{f(r*.4)}" fill="{c}" stroke="#c9a9a4" stroke-width="1.2"/>' for k in range(12))+f'<circle r="{f(r*.27)}" fill="{OC}"/><circle cx="{f(r*.06)}" cy="{f(r*.06)}" r="{f(r*.16)}" fill="#b97a1c" opacity=".5"/></g>'
+def clavel(x,y,r,a,c,c2):
+    s=f'<g transform="translate({x} {y}) rotate({a})">'
+    for q,o in((1,c2),(.78,c),(.52,c2)):
+        p=f'M0 {f(r*.3)}';n=9
+        for k in range(n+1):
+            t=math.radians(-168+156*k/n);p+=f'L{f(r*q*math.cos(t))} {f(r*q*math.sin(t))}'
+            if k<n: t+=math.radians(156/n/2);p+=f'L{f(r*q*.84*math.cos(t))} {f(r*q*.84*math.sin(t))}'
+        s+=f'<path fill="{o}" stroke="{c}" stroke-width="1" stroke-linejoin="round" d="{p}Z"/>'
+    return s+f'<path fill="{V}" d="M{f(-r*.2)} {f(r*.12)}H{f(r*.2)}L{f(r*.1)} {f(r*.6)}H{f(-r*.1)}Z"/></g>'
+def tallo(x0,y0,x,y,h=1):
+    mx,my=(x0*2+x)/3,(y0+y*1.4)/2.4
+    s=f'<path fill="none" stroke="#5b672c" stroke-width="4" stroke-linecap="round" d="M{x0} {y0}Q{f(mx)} {f(my)} {x} {y}"/>'
+    if h:
+        px,py=.25*x0+.5*mx+.25*x,.25*y0+.5*my+.25*y;an=math.degrees(math.atan2(y-y0,x-x0));s+=leaf(px,py,46,an+38,V)+leaf(px,py,42,an-42,'#8b9648')
+    return s
+def jarron(x,y,h,perfil,deco,n):
+    d=f'M{-perfil[0][0]} {-h}'
+    pts=[(w,-h+h*t) for w,t in perfil]
+    def lado(ps,sg):
+        o=''
+        for (w0,y0),(w1,y1) in zip(ps,ps[1:]): m=(y0+y1)/2;o+=f'C{f(sg*w0)} {f(m)} {f(sg*w1)} {f(m)} {f(sg*w1)} {f(y1)}'
+        return o
+    w,b=pts[0][0],pts[-1][0]
+    p=f'M{w} {-h}'+lado(pts,1)+f'L{-b} 0'+lado(pts[::-1],-1)+'Z'
+    return (f'<g transform="translate({x} {y})"><clipPath id="j{n}"><path d="{p}"/></clipPath><path fill="#ffffff" d="{p}"/><g clip-path="url(#j{n})">{deco}<path fill="#7d8fb0" opacity=".2" d="M{max(q[0] for q in pts)*.42:.0f} {-h}h400V0H{b*.3:.0f}Q{max(q[0] for q in pts)*.9:.0f} {-h*.4:.0f} {max(q[0] for q in pts)*.42:.0f} {-h}"/></g>'
+      f'<path fill="none" stroke="{AZ}" stroke-width="3.5" stroke-linejoin="round" d="{p}"/><ellipse cy="{-h}" rx="{w}" ry="{w*.16:.1f}" fill="#dfe6f0" stroke="{AZ}" stroke-width="3.5"/></g>')
+banda=lambda y,g=5,c=AZ:f'<path stroke="{c}" stroke-width="{g}" d="M-200 {y}H200"/>'
+ondas=lambda y,c=AZ:f'<path fill="none" stroke="{c}" stroke-width="3" d="M-180 {y}'+'q9 -14 18 0t18 0'*10+'"/>'
+def motivo(y,k):
+    s=f'<g transform="translate(0 {y}) scale({k})" stroke-linecap="round" stroke-linejoin="round"><path fill="none" stroke="{VJ}" stroke-width="4" d="M0 34V74M0 62C-30 66-54 44-58 14M0 62C30 66 54 44 58 14"/>'
+    for sg in(-1,1):
+        for px,py,an in((22,60,-70),(42,50,-20),(54,32,-100)): s+=f'<ellipse transform="translate({sg*px} {py}) rotate({sg*an})" rx="13" ry="5.5" fill="{VJ}"/>'
+        s+=f'<circle cx="{sg*58}" cy="6" r="9" fill="{AZ}"/>'
+    return s+f'<path fill="{AZ}" d="M-10-24L-16-44L-6-36L0-48L6-36L16-44L10-24Z"/><circle r="29" cy="4" fill="#fff" stroke="{AZ}" stroke-width="5"/>'+''.join(f'<circle cx="{a}" cy="{b+4}" r="4" fill="{AZ}"/>' for a,b in((0,0),(-11,-6),(11,-6),(-11,7),(11,7),(0,-13),(0,14)))+'</g>'
+RO,RC='#c4475f','#f0b9b4'
+s=f'<ellipse cx="400" cy="604" rx="345" ry="15" fill="#d9c3b8" opacity=".6"/>'
+c=(400,330)
+for x,y in((400,92),(300,130),(505,128),(238,214),(566,212),(345,200),(458,196),(400,262)): s+=tallo(400,330,x,y,y<215)
+s+=branch([(400,326),(330,250),(250,200),(196,110)],12,56,4,seed=6,lw=.17,start=.35)+branch([(400,326),(470,250),(545,190),(612,96)],12,56,4,seed=9,lw=.17,start=.35)
+s+=clavel(300,122,40,-14,RO,'#dd7c88')+clavel(508,120,42,14,RO,'#dd7c88')+marga(238,212,40)+marga(570,210,42,a=12)+rosa(400,96,46,RC,RO)+rosa(343,206,48,'#d9707f',D)+rosa(460,202,50,RC,RO)+marga(400,166,34,a=8)+rosa(402,272,42,'#f3d6a4','#c08a35')
+s+=flower(290,282,30,-60)+flower(514,284,30,60)
+s+=jarron(400,600,275,((62,0),(48,.14),(118,.5),(56,.92),(66,1)),banda(-252)+ondas(-237)+banda(-222,4,VJ)+motivo(-140,1.12)+banda(-52,4,VJ)+ondas(-38)+banda(-22),1)
+for x,y in((128,330),(196,318),(162,282),(92,372),(228,366)): s+=tallo(160,440,x,y,0)
+s+=leaf(160,436,80,-150,V)+leaf(160,436,84,-32,'#8b9648')+leaf(160,430,70,-118,'#8b9648')
+s+=marga(94,366,30)+rosa(162,280,36,'#f3d6a4','#c08a35')+marga(126,326,30,a=10)+rosa(204,322,38,'#d9707f',D)+clavel(236,374,30,40,RO,'#dd7c88')+rosa(158,376,38,RC,RO)
+s+=jarron(160,602,170,((30,0),(25,.2),(82,.62),(40,1)),banda(-150,4)+banda(-128,4,VJ)+motivo(-74,.72)+ondas(-22)+banda(-10,4),2)
+for x,y in((610,344),(660,300),(706,352),(640,388)): s+=tallo(655,470,x,y,0)
+s+=leaf(655,466,74,-30,V)+leaf(655,466,70,-148,'#8b9648')+branch([(655,466),(690,420),(730,390),(752,330)],8,38,3,seed=2,lw=.16,start=.2)
+s+=clavel(612,350,32,-24,RO,'#dd7c88')+rosa(662,304,38,RC,RO)+marga(712,352,30)+rosa(650,398,38,'#d9707f',D)
+s+=jarron(655,602,140,((36,0),(30,.16),(66,.6),(58,.9),(44,1)),banda(-124,4)+''.join(f'<path stroke="{AZ if k%2 else VJ}" stroke-width="4" fill="none" d="M{k*17} -104Q{k*25} -56 {k*17} -20"/>' for k in range(-4,5))+banda(-108,4,VJ)+banda(-14,5),3)
+save('floreros',800,630,s)
 # Favicon y papel
 save('icono',100,100,pome(50,40,34,0))
 r=random.Random(1);im=Image.new('L',(240,240))

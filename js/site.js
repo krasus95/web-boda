@@ -8,10 +8,19 @@
     a.target = '_blank'; a.rel = 'noopener';
   }
 
-  // Días que faltan (en hora de España)
-  const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
-  const dias = Math.round((Date.UTC(2027, 9, 23) - Date.parse(hoy)) / 864e5);
-  $('#cuenta').textContent = dias > 1 ? `Faltan ${dias} días` : dias === 1 ? '¡Es mañana!' : dias === 0 ? '¡Es hoy!' : '';
+  // Cuenta atrás hasta la ceremonia: 13:15 en Granada (UTC+2 en esa fecha)
+  let reloj;
+  const cuenta = () => {
+    clearTimeout(reloj);
+    const m = Math.ceil((Date.UTC(2027, 9, 23, 11, 15) - Date.now()) / 6e4);
+    if (m <= 0) { $('#cuenta').replaceChildren(Object.assign(document.createElement('p'), { textContent: m > -1440 ? '¡Ha llegado el gran día!' : '¡Gracias por acompañarnos!' })); return; }
+    for (const [id, n, uno] of [['c-dias', Math.floor(m / 1440), 'día'], ['c-horas', Math.floor(m / 60) % 24, 'hora'], ['c-min', m % 60, 'minuto']]) {
+      const b = document.getElementById(id); b.textContent = n; b.nextElementSibling.textContent = n === 1 ? uno : uno + 's';
+    }
+    reloj = setTimeout(cuenta, 60000 - Date.now() % 60000 + 50);
+  };
+  cuenta();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#c-dias')) cuenta(); });
 
   // Datos de config.js
   for (const p of $$('[data-tel]')) {
@@ -24,7 +33,7 @@
   }
   if (C.fechaLimite) for (const p of $$('.limite')) { p.textContent = `Por favor, confirma antes del ${C.fechaLimite}.`; p.hidden = false; }
   if (C.iban) {
-    $('#cuentaRegalo').hidden = false; $('.iban').textContent = C.iban;
+    $('#cuentaRegalo').hidden = false; $('#ibanPronto').hidden = true; $('.iban').textContent = C.iban;
     $('#copiar').onclick = async e => {
       try { await navigator.clipboard.writeText(C.iban.replace(/\s/g, '')); e.target.textContent = 'Copiado'; }
       catch { getSelection().selectAllChildren($('.iban')); }

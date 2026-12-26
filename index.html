@@ -36,8 +36,10 @@
     <h1>Alberto <span>&amp;</span> María</h1>
     <p class="fecha">23 de octubre de 2027</p>
     <p class="lugar">Granada, España</p>
-    <a class="boton" href="#confirmar">Confirmar asistencia</a>
-    <p id="cuenta"></p>
+    <div id="cuenta" role="timer" aria-label="Cuenta atrás para la boda">
+      <p>Cuenta atrás para el gran día</p>
+      <ul><li><b id="c-dias"></b><span>días</span></li><li><b id="c-horas"></b><span>horas</span></li><li><b id="c-min"></b><span>minutos</span></li></ul>
+    </div>
   </div>
   <img class="novios-foto" src="img/alberto-y-maria.webp" alt="Alberto y María">
   <img class="vista" src="img/panorama.svg" alt="Vista ilustrada de Granada con la Alhambra y Sierra Nevada">
@@ -87,7 +89,7 @@
       <p class="grande">Contaremos con servicio de autobuses de ida y de vuelta.</p>
       <p>La vuelta a Granada tendrá salidas a diferentes horas. <b>Horarios por confirmar:</b> los publicaremos aquí.</p>
       <p>Al confirmar tu asistencia, dinos si vas a utilizarlos. Así sabremos cuántas plazas necesitamos.</p>
-      <p class="acciones"><a class="boton" data-mapa="Paseíllos Universitarios, Calle Severo Ochoa, Granada">Ver el punto de recogida</a></p>
+      <p class="acciones"><a class="boton" href="https://maps.app.goo.gl/yURJPGFShbp8vGUt5" target="_blank" rel="noopener">Ver el punto de recogida</a></p>
     </div>
     <div>
       <img class="bus" src="img/autobus.svg" alt="">
@@ -132,13 +134,12 @@
 </section>
 
 <section id="regalo" class="centro">
-  <img class="fruta" src="img/granada.svg" alt="">
+  <img class="floreros" src="img/floreros.svg" alt="Tres floreros de cerámica granadina con flores">
   <h2>Regalo</h2>
-  <p class="grande">Vuestra presencia y vuestro cariño son el mejor regalo.</p>
-  <div id="cuentaRegalo" hidden>
-    <p>Si además queréis colaborar en nuestro nuevo proyecto juntos, os dejamos nuestro número de cuenta. Os lo agradecemos de corazón.</p>
-    <p class="iban"></p><button class="boton" type="button" id="copiar">Copiar número de cuenta</button>
-  </div>
+  <p class="grande">Vuestra presencia y vuestro cariño son el mejor regalo. Esperamos contar con vosotros: con eso es suficiente.</p>
+  <p>Pero si queréis colaborar en nuestro nuevo proyecto juntos, os dejamos el número mágico. No concede tres deseos, pero nos ayuda a cumplir el primero.</p>
+  <p class="pendiente" id="ibanPronto">Número mágico: muy pronto</p>
+  <div id="cuentaRegalo" hidden><p class="iban"></p><button class="boton" type="button" id="copiar">Copiar el número mágico</button></div>
 </section>
 
 <section id="recomendaciones" class="salvia">
