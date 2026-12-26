@@ -81,6 +81,7 @@ section:not(#inicio){position:relative;padding:clamp(64px,7.5vw,112px) max(6vw,2
 @media(max-width:760px){.paisaje{height:27vw;object-position:78% 0}.marca{font-size:18px}}
 .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,7vw,100px);align-items:center}
 .hora{font:400 clamp(30px,3vw,38px)/1.2 var(--titulo);font-variant-numeric:lining-nums;margin:.5em 0}
+.aviso-hora{max-width:25em;margin-inline:auto;text-wrap:balance}
 .eje{text-align:center}.eje .grande{margin-inline:auto}.eje .acciones{justify-content:center}
 .fotos{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .fotos img,.cuadro img{width:100%;object-fit:cover;filter:saturate(.72)}
