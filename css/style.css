@@ -22,7 +22,7 @@ h2{font-weight:600;color:#38362f;font-size:clamp(22px,7vw,28px)}
 .centro>h1,.centro>h2,.eje h2{margin-right:-.16em}
 h3{font:500 24px/1.2 var(--titulo);margin:0 0 .35em}
 p{margin:0 0 1em}
-.grande{font:500 clamp(23px,2.3vw,27px)/1.4 var(--titulo);font-variant-numeric:lining-nums;max-width:30em;text-wrap:pretty}
+.grande{font:500 clamp(23px,2.3vw,27px)/1.4 var(--titulo);font-variant-numeric:lining-nums;max-width:30em;text-wrap:balance}
 .nota,small{font-size:16px}
 .enlace{display:inline-block;padding:10px 0}
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border:1px solid var(--hoja);background:none;color:var(--oliva);font:15px/1.3 Alegreya,Georgia,serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;text-align:center;cursor:pointer}
@@ -76,7 +76,7 @@ section:not(#inicio){position:relative;padding:clamp(64px,7.5vw,112px) max(6vw,2
 .centro{text-align:center}.centro>*{margin-inline:auto}.centro>p{max-width:31em}
 #bienvenida{overflow:hidden;padding-bottom:0!important}
 .lema{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--hoja);margin-bottom:1.6em}
-.union{width:200px;margin-bottom:26px}
+.coche{width:min(100%,500px);margin:10px auto 38px}
 .paisaje{width:100vw;max-width:none;height:clamp(150px,18.75vw,300px);object-fit:cover;margin:56px calc(50% - 50vw) 0}
 @media(max-width:760px){.paisaje{height:27vw;object-position:78% 0}.marca{font-size:18px}}
 .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,7vw,100px);align-items:center}
